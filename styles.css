@@ -47,3 +47,10 @@ body.loader-active{overflow:hidden}.opening-loader{position:fixed;inset:0;z-inde
 @media(max-width:720px){.family-kicker{font-size:.92rem}.family-kicker span{width:28px}.family-grid{padding:28px 18px;gap:14px;border-radius:30px}.family-grid:before{inset:8px;border-radius:23px}.family-card{min-height:0;padding:48px 20px 30px;border-radius:150px 150px 24px 24px}.family-card:hover{transform:none}.union{margin:-2px 0}.union:before,.union:after{width:70px;height:1px}.face-avatar{width:104px;height:104px;background-size:394px auto}.groom-face{background-position:-176px 3px}.bride-face{background-position:-106px -15px}}
 .family-card{padding-top:72px}
 @media(max-width:720px){.family-card{padding-top:70px}}
+.loader-event-title{position:absolute;z-index:3;top:clamp(150px,22vh,200px);left:50%;margin:0;transform:translateX(-50%);color:#fffdf6;font-family:var(--font-display);font-size:clamp(1.05rem,4vw,1.65rem);font-weight:700;line-height:1.25;white-space:nowrap;text-shadow:0 4px 18px rgba(0,0,0,.35)}
+@media(max-width:430px){.loader-event-title{top:150px;font-size:1.05rem}}
+.opening-loader h1{font-family:"Cinzel Decorative",Georgia,serif;font-size:clamp(1.55rem,6vw,4.2rem);font-weight:700;line-height:1.15;letter-spacing:.015em;white-space:nowrap;text-shadow:0 5px 24px rgba(0,0,0,.38)}.opening-loader h1 span{display:inline-block;margin-inline:.12em;color:var(--gold-soft);font-family:inherit;font-size:.48em;font-weight:400}
+
+/* Scroll parallax layers */
+[data-parallax]{--parallax-y:0px;will-change:transform}.hero-pattern[data-parallax]{transform:translate3d(0,var(--parallax-y),0) scale(1.08)}.corner[data-parallax],.art-image[data-parallax],.family-grid[data-parallax],.footer-flower[data-parallax]{transform:translate3d(0,var(--parallax-y),0)}.rings[data-parallax]{transform:translate3d(-50%,var(--parallax-y),0)}
+@media(prefers-reduced-motion:reduce){[data-parallax]{will-change:auto}}

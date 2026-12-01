@@ -62,6 +62,37 @@ const observer = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.reveal:not(.is-visible)').forEach((section) => observer.observe(section));
 
+const parallaxItems = [...document.querySelectorAll('[data-parallax]')];
+let parallaxFrame = null;
+
+function updateParallax() {
+  const viewportCenter = window.innerHeight / 2;
+
+  parallaxItems.forEach((item) => {
+    const bounds = item.getBoundingClientRect();
+    if (bounds.bottom < -200 || bounds.top > window.innerHeight + 200) return;
+
+    const speed = Number(item.dataset.parallaxSpeed || 0.05);
+    const itemCenter = bounds.top + bounds.height / 2;
+    const distance = (viewportCenter - itemCenter) * speed;
+    const offset = Math.max(-70, Math.min(70, distance));
+    item.style.setProperty('--parallax-y', `${offset.toFixed(2)}px`);
+  });
+
+  parallaxFrame = null;
+}
+
+function requestParallaxUpdate() {
+  if (reduceMotion || parallaxFrame !== null) return;
+  parallaxFrame = window.requestAnimationFrame(updateParallax);
+}
+
+if (!reduceMotion && parallaxItems.length) {
+  updateParallax();
+  window.addEventListener('scroll', requestParallaxUpdate, { passive: true });
+  window.addEventListener('resize', requestParallaxUpdate);
+}
+
 const eventDate = new Date('2026-12-14T18:00:00+05:30').getTime();
 const countdownIds = ['days', 'hours', 'minutes', 'seconds'];
 
